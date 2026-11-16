@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Cauren or its results in your research, please cite it as below."
+title: "Cauren: vibration-based damage detection for bridges"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/Ayberkrk/cauren"
+abstract: >-
+  A research study on vibration-based damage detection for bridges. It
+  identifies natural frequencies from monitoring data with operational modal
+  analysis, removes the part of their variation explained by temperature and
+  other environmental effects, and compares novelty detectors for how early
+  they flag a structural change and how often they raise false alarms on a
+  healthy structure, using public monitoring datasets (KW51, Z24, Hell
+  Bridge Test Arena).
+authors:
+  - family-names: Korkmaz
+    given-names: Ayberk
+    orcid: "https://orcid.org/0009-0009-0699-090X"
+    affiliation: "Eskişehir Osmangazi University"
+keywords:
+  - structural health monitoring
+  - bridge engineering
+  - operational modal analysis
+  - damage detection
+  - novelty detection
+  - environmental normalization

@@ -200,6 +200,15 @@ work is preserved at the
 [`decision-support-prototype`](https://github.com/Ayberkrk/cauren/tree/decision-support-prototype)
 tag.
 
+## Citation
+
+If you use Cauren or its results in your research, please cite it with the
+metadata in [`CITATION.cff`](CITATION.cff), which GitHub's "Cite this
+repository" button formats as APA or BibTeX.
+
+Author: Ayberk Korkmaz, Eskişehir Osmangazi University
+([ORCID 0009-0009-0699-090X](https://orcid.org/0009-0009-0699-090X)).
+
 ## Contributing
 
 See `CONTRIBUTING.md`.
