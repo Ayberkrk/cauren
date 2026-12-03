@@ -322,3 +322,11 @@ def test_oma_tool_reports_clear_error_when_fdd_engine_is_missing(tmp_path, monke
 
     with pytest.raises(SystemExit, match="multi-channel FDD requires timoshenko-engine 2.0 or newer"):
         run_oma_identification.main()
+
+
+def test_fallback_long_record_ignores_samples_before_retained_window(monkeypatch):
+    monkeypatch.setattr(oma, "_np", None)
+    sampling_hz = 100.0
+    tail = [math.sin(2 * math.pi * 5.0 * i / sampling_hz) for i in range(2048)]
+    result = oma._identify_modal_parameters_fallback([100.0] * 2048 + tail, sampling_hz)
+    assert result.dominant_frequency_hz == pytest.approx(5.0, abs=result.frequency_resolution_hz)
