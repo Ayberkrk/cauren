@@ -263,7 +263,8 @@ def _identify_modal_parameters_fallback(
             frequency_resolution_hz=0.0,
         )
 
-    prepared = _hann_window(_detrend(values))
+    analysis_values = values[-_NAIVE_DFT_MAX_SAMPLES:] if _np is None else values
+    prepared = _hann_window(_detrend(analysis_values))
     freqs, power = _power_spectrum(prepared, sampling_hz)
     resolution = freqs[1] - freqs[0] if len(freqs) > 1 else 0.0
 
