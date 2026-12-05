@@ -177,13 +177,13 @@ def test_identify_modal_parameters_returns_empty_for_too_short_series():
     assert result.num_samples == 3
 
 
-def test_identify_modal_parameters_rejects_non_positive_sampling_rate():
-    try:
-        identify_modal_parameters([0.0] * 32, sampling_hz=0.0)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("expected ValueError for non-positive sampling_hz")
+@pytest.mark.parametrize("sampling_hz", [0.0, -1.0, float("nan"), float("inf"), -float("inf")])
+@pytest.mark.parametrize("without_numpy", [False, True])
+def test_identify_modal_parameters_rejects_invalid_sampling_rate(sampling_hz, without_numpy, monkeypatch):
+    if without_numpy:
+        monkeypatch.setattr(oma, "_np", None)
+    with pytest.raises(ValueError, match="sampling_hz"):
+        identify_modal_parameters([0.0] * 32, sampling_hz=sampling_hz)
 
 
 def test_compare_to_baseline_flags_frequency_drop_as_alarm():
