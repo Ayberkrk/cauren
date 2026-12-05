@@ -249,8 +249,8 @@ def _identify_modal_parameters_fallback(
     sample rate the series was recorded at, since it fixes both the frequency
     axis and the Nyquist limit.
     """
-    if sampling_hz <= 0.0:
-        raise ValueError("sampling_hz must be positive")
+    if not math.isfinite(sampling_hz) or sampling_hz <= 0.0:
+        raise ValueError("sampling_hz must be finite and positive")
 
     values = [float(v) for v in series]
     n = len(values)
