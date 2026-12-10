@@ -330,3 +330,18 @@ def test_fallback_long_record_ignores_samples_before_retained_window(monkeypatch
     tail = [math.sin(2 * math.pi * 5.0 * i / sampling_hz) for i in range(2048)]
     result = oma._identify_modal_parameters_fallback([100.0] * 2048 + tail, sampling_hz)
     assert result.dominant_frequency_hz == pytest.approx(5.0, abs=result.frequency_resolution_hz)
+
+
+@pytest.mark.parametrize("bad_sample", [float("nan"), float("inf"), -float("inf")])
+@pytest.mark.parametrize("sample_count,bad_index", [(3, 1), (128, 20), (2050, 0)])
+@pytest.mark.parametrize("without_numpy", [False, True])
+def test_identify_modal_parameters_rejects_nonfinite_samples(
+    bad_sample, sample_count, bad_index, without_numpy, monkeypatch
+):
+    monkeypatch.setattr(oma, "_identify_with_timoshenko", lambda *args, **kwargs: None)
+    if without_numpy:
+        monkeypatch.setattr(oma, "_np", None)
+    samples = [0.0] * sample_count
+    samples[bad_index] = bad_sample
+    with pytest.raises(ValueError, match="samples must be finite"):
+        identify_modal_parameters(samples, sampling_hz=100.0)

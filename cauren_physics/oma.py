@@ -305,10 +305,14 @@ def identify_modal_parameters(
 
     Cauren keeps its public result and baseline-risk behavior. Install the
     local Timoshenko package to share generic numerical work; otherwise the
-    compatible pure-Python Cauren implementation is used.
+    compatible pure-Python Cauren implementation is used. All samples must
+    be finite, including samples outside the bounded fallback window.
     """
+    values = [float(value) for value in series]
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("samples must be finite")
     shared = _identify_with_timoshenko(
-        series,
+        values,
         sampling_hz,
         max_modes=max_modes,
         min_prominence_ratio=min_prominence_ratio,
@@ -316,7 +320,7 @@ def identify_modal_parameters(
     if shared is not None:
         return shared
     return _identify_modal_parameters_fallback(
-        series,
+        values,
         sampling_hz,
         max_modes=max_modes,
         min_prominence_ratio=min_prominence_ratio,
