@@ -34,6 +34,11 @@ def load_vibration_columns(path: Path, columns: Sequence[str]) -> list[list[floa
         missing = [column for column in requested if column not in header]
         if missing:
             raise SystemExit(f"{path}: column(s) {missing!r} not found. Available columns: {header}")
+        ambiguous = [column for column in requested if header.count(column) > 1]
+        if ambiguous:
+            raise SystemExit(
+                f"{path}:{reader.line_num}: column(s) {ambiguous!r} appear more than once in the CSV header."
+            )
         indices = [header.index(column) for column in requested]
         for row in reader:
             if not row:

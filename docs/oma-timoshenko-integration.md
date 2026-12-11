@@ -21,7 +21,7 @@ Timoshenko is optional. `cauren_physics/timoshenko_adapter.py` loads it only whe
 ### 3. Vibration CSV loading
 
 - Why: blank cells and blank one-column records were silently dropped, shifting the regular sample time axis. The two tools had duplicate loaders and numeric conversion could expose a raw traceback.
-- How: the old behavior was covered by tests first. `csv.reader` now resolves header positions, rejects blank rows, blank selected cells, non-numeric values, and non-finite values with a file name and physical reader line number. Both tools share this loader. Multi-column loading preserves the requested channel order.
+- How: the old behavior was covered by tests first. `csv.reader` now resolves header positions, rejects duplicate selected headers, blank rows, blank selected cells, non-numeric values, and non-finite values with a file name and physical reader line number. Both tools share this loader. Multi-column loading preserves the requested channel order.
 - Files: `tools/run_explainable_review.py`, `tools/run_oma_identification.py`, `tests/test_explainable_review.py`.
 
 ### 4. Multi-channel FDD

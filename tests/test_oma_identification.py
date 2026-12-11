@@ -345,3 +345,17 @@ def test_identify_modal_parameters_rejects_nonfinite_samples(
     samples[bad_index] = bad_sample
     with pytest.raises(ValueError, match="samples must be finite"):
         identify_modal_parameters(samples, sampling_hz=100.0)
+
+
+@pytest.mark.parametrize("columns", [["sensor"], ["other", "sensor"]])
+def test_csv_loader_rejects_ambiguous_requested_header(tmp_path, columns):
+    path = tmp_path / "signals.csv"
+    path.write_text("sensor,other,sensor\n1,2,9\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="sensor.*more than once"):
+        run_oma_identification.load_vibration_columns(path, columns)
+
+
+def test_csv_loader_allows_unrelated_duplicate_header(tmp_path):
+    path = tmp_path / "signals.csv"
+    path.write_text("other,sensor,other\n1,2,9\n", encoding="utf-8")
+    assert run_oma_identification.load_vibration_columns(path, ["sensor"]) == [[2.0]]
