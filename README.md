@@ -159,7 +159,7 @@ python3 tools/z24_study.py --extract     # archive from KU Leuven at data/z24/da
 python3 tools/z24_study.py
 ```
 
-The dependency-light modules define 53 tests, with 98 total test functions
+The dependency-light modules define 55 tests, with 100 total test functions
 across the suite. These source counts exclude parametrization and include
 optional tests that may skip; they are not counts of passing pytest cases.
 
